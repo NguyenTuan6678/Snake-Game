@@ -30,7 +30,7 @@ public class GamePannel extends JPanel implements ActionListener {
         apple = new Apple(screenWidth, screenHeight, unitSize);
         running = true;
         waitingToStart = false;
-        timer = new Timer(75, this);
+        timer = new Timer(60, this);
         timer.start();
     }
 
