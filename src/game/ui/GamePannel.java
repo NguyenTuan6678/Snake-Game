@@ -492,9 +492,12 @@ public class GamePannel extends JPanel implements ActionListener {
     private void checkCollisions() {
         Point head = snake.getHead();
         
-        // Check Player bounds
+        // Check Player bounds — die when block edge touches the border
         int xBound = vsBot ? 500 : screenWidth;
-        boolean playerCrash = head.x < 0 || head.x >= xBound || head.y < 50 || head.y >= screenHeight;
+        boolean playerCrash = head.x < unitSize                      // left wall
+                           || head.x + unitSize >= xBound            // right wall / divider
+                           || head.y < 50                            // HUD top wall
+                           || head.y + unitSize >= screenHeight;     // bottom wall
         
         // Check Player self-collision
         if (!playerCrash) {
@@ -516,8 +519,11 @@ public class GamePannel extends JPanel implements ActionListener {
         if (vsBot) {
             Point botHead = botSnake.getHead();
             
-            // Check Bot bounds
-            botCrash = botHead.x < 500 || botHead.x >= screenWidth || botHead.y < 50 || botHead.y >= screenHeight;
+            // Check Bot bounds — die when block edge touches the border
+            botCrash = botHead.x < 500 + unitSize                    // left divider wall
+                    || botHead.x + unitSize >= screenWidth            // right wall
+                    || botHead.y < 50                                // HUD top wall
+                    || botHead.y + unitSize >= screenHeight;         // bottom wall
             
             // Check Bot self-collision
             if (!botCrash) {

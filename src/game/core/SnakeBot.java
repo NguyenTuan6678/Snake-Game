@@ -39,8 +39,9 @@ public class SnakeBot {
             for (char dir : dirs) {
                 Point nextPt = getNextPoint(curr.point, dir, unitSize);
                 
-                // Check bounds within restricted xMin/xMax and obstacles
-                if (nextPt.x >= xMin && nextPt.x < xMax && nextPt.y >= 50 && nextPt.y < screenHeight) {
+                // Check bounds — next cell must not touch any wall
+                if (nextPt.x >= xMin + unitSize && nextPt.x + unitSize < xMax
+                        && nextPt.y >= 50 && nextPt.y + unitSize < screenHeight) {
                     if (!obstacles.contains(nextPt) && !visited.contains(nextPt)) {
                         visited.add(nextPt);
                         queue.add(new Node(nextPt, curr, dir));
@@ -61,7 +62,8 @@ public class SnakeBot {
         // Fallback: Pick any safe neighbor to survive as long as possible (within boundaries)
         for (char dir : dirs) {
             Point nextPt = getNextPoint(head, dir, unitSize);
-            if (nextPt.x >= xMin && nextPt.x < xMax && nextPt.y >= 50 && nextPt.y < screenHeight) {
+            if (nextPt.x >= xMin + unitSize && nextPt.x + unitSize < xMax
+                    && nextPt.y >= 50 && nextPt.y + unitSize < screenHeight) {
                 if (!obstacles.contains(nextPt)) {
                     // Make sure we don't reverse direction instantly
                     char currentDir = bot.getDirection();
